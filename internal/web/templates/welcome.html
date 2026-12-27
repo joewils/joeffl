@@ -1,0 +1,372 @@
+{{define "welcome"}}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="JoeLog is a private home for personal firearm collections, with trusted sharing and native MCP integration for AI-assisted workflows.">
+  <title>JoeLog | Your firearm collection, responsibly documented</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body class="flex min-h-screen flex-col bg-claude-bg font-sans text-claude-text antialiased">
+  <header class="border-b border-claude-border bg-claude-bg">
+    <div class="mx-auto flex h-18 max-w-7xl items-center justify-between px-5 sm:px-8">
+      <a class="font-serif text-2xl font-semibold" href="/">JoeLog</a>
+      <nav class="flex items-center gap-3 text-sm font-semibold" aria-label="Account navigation">
+        <a class="px-3 py-2 text-claude-muted hover:text-claude-text" href="/preview">Preview</a>
+        <a class="px-3 py-2 text-claude-muted hover:text-claude-text" href="/login">Sign in</a>
+        <a class="rounded border border-claude-accent bg-claude-accent px-4 py-2 text-claude-dark-bg hover:border-claude-accent-hover hover:bg-claude-accent-hover hover:text-white" href="/register">Start a collection</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section class="relative isolate min-h-[70svh] overflow-hidden border-b border-[#3d3a33] bg-claude-dark-bg text-claude-dark-text">
+      <div class="absolute inset-y-0 right-0 hidden w-[48%] border-l border-white/10 lg:block" aria-hidden="true">
+        <div class="flex h-16 items-center justify-between border-b border-white/10 px-8 text-xs uppercase text-claude-dark-muted">
+          <span>Family firearm collection</span><span>42 records</span>
+        </div>
+        <div class="grid grid-cols-[5rem_1fr_8rem] border-b border-white/10 px-8 py-5 text-xs uppercase text-claude-dark-muted">
+          <span>Acquired</span><span>Firearm</span><span>Access</span>
+        </div>
+        <div class="grid grid-cols-[5rem_1fr_8rem] items-center border-b border-white/10 px-8 py-6">
+          <span class="font-mono text-sm text-claude-dark-muted">1968</span><span class="font-serif text-xl">Winchester Model 70</span><span class="text-sm text-claude-dark-muted">Family</span>
+        </div>
+        <div class="grid grid-cols-[5rem_1fr_8rem] items-center border-b border-white/10 px-8 py-6">
+          <span class="font-mono text-sm text-claude-dark-muted">1987</span><span class="font-serif text-xl">Remington 870 Wingmaster</span><span class="text-sm text-claude-dark-muted">Mara, Joel</span>
+        </div>
+        <div class="grid grid-cols-[5rem_1fr_8rem] items-center border-b border-white/10 px-8 py-6">
+          <span class="font-mono text-sm text-claude-dark-muted">2004</span><span class="font-serif text-xl">Ruger No. 1</span><span class="text-sm text-claude-dark-muted">Private</span>
+        </div>
+        <div class="grid grid-cols-[5rem_1fr_8rem] items-center border-b border-white/10 px-8 py-6">
+          <span class="font-mono text-sm text-claude-dark-muted">2021</span><span class="font-serif text-xl">Browning Buck Mark</span><span class="text-sm text-claude-dark-muted">Range group</span>
+        </div>
+      </div>
+
+      <div class="relative mx-auto flex min-h-[70svh] max-w-7xl items-center px-5 py-16 sm:px-8 lg:pr-[52%]">
+        <div class="max-w-2xl">
+          <p class="mb-5 text-xs font-semibold uppercase text-claude-accent">Personal firearm collections</p>
+          <h1 class="text-6xl leading-[0.9] text-white sm:text-7xl lg:text-8xl">JoeLog</h1>
+          <p class="mt-7 max-w-xl font-serif text-2xl leading-snug text-claude-dark-text sm:text-3xl">The private record of the firearms you own, their history, and who you trust with access.</p>
+          <p class="mt-5 max-w-lg text-base leading-7 text-claude-dark-muted">Catalog firearm details, acquisitions, provenance, and supporting documents. Invite family and close friends without exposing your collection publicly.</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a class="rounded border border-claude-accent bg-claude-accent px-5 py-3 font-semibold text-claude-dark-bg hover:border-claude-accent-hover hover:bg-claude-accent-hover hover:text-white" href="/register">Start your collection</a>
+            <a class="rounded border border-white/30 px-5 py-3 font-semibold text-white hover:border-white hover:bg-white/10" href="/preview">See the product</a>
+            <a class="rounded border border-white/30 px-5 py-3 font-semibold text-white hover:border-white hover:bg-white/10" href="#trust">How privacy works</a>
+          </div>
+          <a class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-claude-dark-text underline decoration-claude-accent underline-offset-4 hover:text-white" href="#mcp">Meet your collection's AI connection: native MCP</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="mcp" class="scroll-mt-8 border-b border-claude-border bg-claude-surface py-16 sm:py-24" aria-labelledby="mcp-heading">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-16">
+          <div>
+            <p class="text-xs font-semibold uppercase text-claude-accent-hover">Beyond the browser / Native MCP integration</p>
+            <h2 id="mcp-heading" class="mt-4 max-w-2xl font-serif text-4xl font-medium leading-tight sm:text-5xl">Your collection.<br>Your AI tools.<br>Connected.</h2>
+            <p class="mt-6 max-w-xl text-lg leading-8 text-claude-text">A collection manager you can work with, not just click through. Connect a compatible AI assistant to JoeLog through the Model Context Protocol (MCP) and turn a conversation into a collection workflow.</p>
+            <p class="mt-4 max-w-xl text-base leading-7 text-claude-muted">Find records, organize acquisitions, track possession, and prepare reports through an authorized connection. Native read-and-write tools mean more than answers: your assistant can help get the work done.</p>
+            <a class="mt-7 inline-block rounded border border-claude-accent bg-claude-accent px-5 py-3 font-semibold text-claude-dark-bg hover:border-claude-accent-hover hover:bg-claude-accent-hover hover:text-white" href="/register">Build a connected collection</a>
+            <p class="mt-3 max-w-xl text-xs leading-5 text-claude-muted">Controlled rollout with compatible clients. Available connections and tools depend on deployment settings, your plan, and your permissions. <a class="font-semibold underline" href="/help/mcp">Connection guides</a></p>
+          </div>
+          <div class="min-w-0 overflow-hidden rounded border border-[#3d3a33] bg-claude-dark-bg p-6 text-claude-dark-text sm:p-8" role="group" aria-label="Illustrative MCP workflow">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-5">
+              <p class="font-mono text-sm text-claude-accent">JoeLog + your assistant</p>
+              <p class="text-xs text-claude-dark-text">Example workflow</p>
+            </div>
+            <p class="mt-7 text-xs font-semibold uppercase text-claude-accent">Ask in your own words</p>
+            <blockquote class="mt-3 font-serif text-2xl leading-snug sm:text-3xl">&ldquo;Find the records in my family collection and prepare an inventory report.&rdquo;</blockquote>
+            <ol class="mt-7 space-y-5 text-sm">
+              <li class="flex gap-4"><span class="font-mono text-claude-accent" aria-hidden="true">01</span><div><p class="font-semibold text-white">Choose the collection</p><p class="mt-1 leading-6 text-claude-dark-text">Only the collections and scopes you authorize.</p></div></li>
+              <li class="flex gap-4"><span class="font-mono text-claude-accent" aria-hidden="true">02</span><div><p class="font-semibold text-white">Work with real records</p><p class="mt-1 leading-6 text-claude-dark-text">Search inventory and request a report through structured tools, not screen scraping.</p></div></li>
+              <li class="flex gap-4"><span class="font-mono text-claude-accent" aria-hidden="true">03</span><div><p class="font-semibold text-white">Bring the result back</p><p class="mt-1 leading-6 text-claude-dark-text">Retrieve the report through an authenticated download.</p></div></li>
+            </ol>
+            <p class="mt-7 border-t border-white/15 pt-5 text-xs leading-5 text-claude-dark-text">You choose which client gets access. Revoke its connection at any time.</p>
+          </div>
+        </div>
+        <div class="mt-12 grid gap-8 border-t border-claude-border pt-8 md:grid-cols-3">
+          <article>
+            <h3 class="font-serif text-2xl">More than a chatbot.</h3>
+            <p class="mt-3 text-sm leading-6 text-claude-muted">A native headless interface for inventory, documents, reports, audits, and collaboration. Use compatible tools without making the browser your workflow.</p>
+          </article>
+          <article>
+            <h3 class="font-serif text-2xl">Your permissions travel with you.</h3>
+            <p class="mt-3 text-sm leading-6 text-claude-muted">Explicit authorization, collection-specific access, and live role checks. An assistant cannot grant itself more access than you have.</p>
+          </article>
+          <article>
+            <h3 class="font-serif text-2xl">Automation with boundaries.</h3>
+            <p class="mt-3 text-sm leading-6 text-claude-muted">Consequential changes require a separate confirmation step. Legal attestations and account-security ceremonies stay human-controlled.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-b border-claude-border bg-claude-user-bubble py-14 sm:py-16" aria-labelledby="demo-heading">
+      <div class="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[1fr_0.9fr] lg:items-center lg:gap-16">
+        <div>
+          <p class="text-xs font-semibold uppercase text-claude-accent-hover">Included with the free Starter plan</p>
+          <h2 id="demo-heading" class="mt-4 max-w-xl font-serif text-4xl font-medium leading-tight sm:text-5xl">Explore the full JoeLog demo.</h2>
+          <p class="mt-5 max-w-xl text-base leading-7 text-claude-muted">Create a free account to explore two fully populated, fictional firearm collections. See how inventory, history, contacts, storage locations, and family sharing come together before you build your own.</p>
+          <a class="mt-7 inline-block rounded border border-claude-accent bg-claude-accent px-5 py-3 font-semibold text-claude-dark-bg hover:border-claude-accent-hover hover:bg-claude-accent-hover hover:text-white" href="/register">Sign up free to explore</a>
+          <p class="mt-3 text-xs leading-5 text-claude-muted">Demo data is fictional and reset periodically.</p>
+        </div>
+        <div class="border-y border-claude-border" role="group" aria-label="Demo collection contents">
+          <div class="flex items-baseline justify-between gap-4 border-b border-claude-border py-5">
+            <p class="font-serif text-2xl">Personal collection</p><p class="font-mono text-sm text-claude-accent-hover">50 records</p>
+          </div>
+          <div class="flex items-baseline justify-between gap-4 border-b border-claude-border py-5">
+            <p class="font-serif text-2xl">Family collection</p><p class="font-mono text-sm text-claude-accent-hover">70 records</p>
+          </div>
+          <p class="py-5 text-sm leading-6 text-claude-muted">Browse realistic records, acquisition and possession history, supporting documents, and organized storage locations.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-b border-claude-border bg-claude-sidebar py-20">
+      <div class="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr]">
+        <div>
+          <p class="text-xs font-semibold uppercase text-claude-accent-hover">A circle, not a crowd</p>
+          <h2 class="mt-4 max-w-md font-serif text-4xl font-medium leading-tight sm:text-5xl">Keep the history with every firearm.</h2>
+        </div>
+        <div class="grid gap-px border-y border-claude-border bg-claude-border sm:grid-cols-3">
+          <div class="bg-claude-sidebar py-6 sm:px-6"><p class="font-serif text-xl">Record</p><p class="mt-3 text-sm leading-6 text-claude-muted">Track manufacturer, model, serial number, caliber, acquisition details, provenance, and documents.</p></div>
+          <div class="bg-claude-sidebar py-6 sm:px-6"><p class="font-serif text-xl">Share</p><p class="mt-3 text-sm leading-6 text-claude-muted">Invite family, trusted friends, or an inspector and give each person only the access they need.</p></div>
+          <div class="bg-claude-sidebar py-6 sm:px-6"><p class="font-serif text-xl">Preserve</p><p class="mt-3 text-sm leading-6 text-claude-muted">Maintain durable firearm history, supporting files, audit trails, and exportable records.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="trust" class="bg-claude-bg py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase text-claude-accent-hover">Privacy by architecture</p>
+          <h2 class="mt-4 font-serif text-4xl font-medium leading-tight sm:text-5xl">Trust is part of the structure.</h2>
+          <p class="mt-5 text-base leading-7 text-claude-muted">JoeLog is designed for private firearm records and small trusted groups, with boundaries enforced below the interface.</p>
+        </div>
+        <div class="mt-12 grid border-t border-claude-border md:grid-cols-2 lg:grid-cols-4">
+          <article class="border-b border-claude-border py-7 md:pr-7 lg:border-r">
+            <p class="font-mono text-xs text-claude-accent-hover">01</p>
+            <h3 class="mt-4 font-serif text-2xl">Data encryption</h3>
+            <p class="mt-3 text-sm leading-6 text-claude-muted">Sensitive identity and regulated form values use dedicated encryption controls. Documents are stored privately with integrity verification; broader backup and restore work remains a production gate.</p>
+          </article>
+          <article class="border-b border-claude-border py-7 md:border-l md:pl-7 lg:border-l-0 lg:border-r lg:px-7">
+            <p class="font-mono text-xs text-claude-accent-hover">02</p>
+            <h3 class="mt-4 font-serif text-2xl">Privacy</h3>
+            <p class="mt-3 text-sm leading-6 text-claude-muted">No public profiles or firearm collection discovery. Host-scoped sessions, CSRF protection, and private object storage keep access deliberate.</p>
+          </article>
+          <article class="border-b border-claude-border py-7 md:pr-7 lg:border-r lg:px-7">
+            <p class="font-mono text-xs text-claude-accent-hover">03</p>
+            <h3 class="mt-4 font-serif text-2xl">Role-based access</h3>
+            <p class="mt-3 text-sm leading-6 text-claude-muted">Owner, admin, collaborator, guest, and inspector roles limit who can manage people, edit records, or simply look.</p>
+          </article>
+          <article class="border-b border-claude-border py-7 md:border-l md:pl-7 lg:border-l-0 lg:pl-7">
+            <p class="font-mono text-xs text-claude-accent-hover">04</p>
+            <h3 class="mt-4 font-serif text-2xl">Logical tenant isolation</h3>
+            <p class="mt-3 text-sm leading-6 text-claude-muted">Each collection's records live behind a dedicated database boundary. Membership is verified before that collection is opened.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-y border-[#3d3a33] bg-claude-dark-bg py-20 text-claude-dark-text sm:py-24">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+          <div>
+            <p class="text-xs font-semibold uppercase text-claude-accent">Provenance with a purpose</p>
+            <h2 class="mt-4 max-w-lg font-serif text-4xl font-medium leading-tight text-white sm:text-5xl">A record built to outlast memory.</h2>
+            <p class="mt-5 max-w-xl text-base leading-7 text-claude-dark-muted">Keep the story and evidence together, so the people you trust can understand what you own, where it came from, and why it matters.</p>
+          </div>
+          <div class="grid border-t border-white/15 md:grid-cols-3">
+            <article class="border-b border-white/15 py-7 md:border-r md:pr-7">
+              <p class="font-mono text-xs text-claude-accent">01</p>
+              <h3 class="mt-4 font-serif text-2xl text-white">Provenance</h3>
+              <p class="mt-3 text-sm leading-6 text-claude-dark-muted">Preserve acquisition details, prior ownership, receipts, photographs, appraisals, and related documents alongside each firearm.</p>
+            </article>
+            <article class="border-b border-white/15 py-7 md:border-r md:px-7">
+              <p class="font-mono text-xs text-claude-accent">02</p>
+              <h3 class="mt-4 font-serif text-2xl text-white">Insurance readiness</h3>
+              <p class="mt-3 text-sm leading-6 text-claude-dark-muted">Record condition, purchase price, and value over time, with photographs and receipts alongside. Paid plans turn them into an insurance report for a coverage review or a future claim.</p>
+            </article>
+            <article class="border-b border-white/15 py-7 md:pl-7">
+              <p class="font-mono text-xs text-claude-accent">03</p>
+              <h3 class="mt-4 font-serif text-2xl text-white">Estate continuity</h3>
+              <p class="mt-3 text-sm leading-6 text-claude-dark-muted">Give designated family or advisors controlled access to an organized record that can support appraisal, distribution, or sale decisions.</p>
+            </article>
+          </div>
+        </div>
+        <p class="mt-8 max-w-3xl text-xs leading-5 text-claude-dark-muted">JoeLog organizes records and supporting materials. It does not provide appraisals, insurance coverage, legal advice, or estate-planning services.</p>
+      </div>
+    </section>
+
+    <section class="border-b border-claude-border bg-claude-sidebar py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+          <div>
+            <p class="text-xs font-semibold uppercase text-claude-accent-hover">ATF-informed recordkeeping</p>
+            <h2 class="mt-4 max-w-lg font-serif text-4xl font-medium leading-tight sm:text-5xl">Built with regulated-record discipline.</h2>
+            <p class="mt-5 max-w-xl text-base leading-7 text-claude-muted">Federal acquisition and disposition records are designed to establish an accurate, chronological history of each firearm. JoeLog uses those same principles to make personal collection records more complete, durable, and reviewable.</p>
+          </div>
+          <div class="grid gap-px border-y border-claude-border bg-claude-border sm:grid-cols-2">
+            <article class="bg-claude-sidebar py-7 sm:pr-7">
+              <p class="font-mono text-xs text-claude-accent-hover">01 / COMPLETE</p>
+              <h3 class="mt-4 font-serif text-2xl">Consistent details</h3>
+              <p class="mt-3 text-sm leading-6 text-claude-muted">Capture identifying, acquisition, and disposition information in structured fields instead of scattered notes.</p>
+            </article>
+            <article class="bg-claude-sidebar py-7 sm:pl-7">
+              <p class="font-mono text-xs text-claude-accent-hover">02 / CHRONOLOGICAL</p>
+              <h3 class="mt-4 font-serif text-2xl">A durable timeline</h3>
+              <p class="mt-3 text-sm leading-6 text-claude-muted">Keep receipts, transfers, possession changes, and supporting documents connected to the firearm they describe.</p>
+            </article>
+            <article class="bg-claude-sidebar py-7 sm:pr-7">
+              <p class="font-mono text-xs text-claude-accent-hover">03 / TRACEABLE</p>
+              <h3 class="mt-4 font-serif text-2xl">Corrections with context</h3>
+              <p class="mt-3 text-sm leading-6 text-claude-muted">Preserve prior values and record who changed a regulated record, when it changed, and why.</p>
+            </article>
+            <article class="bg-claude-sidebar py-7 sm:pl-7">
+              <p class="font-mono text-xs text-claude-accent-hover">04 / RETRIEVABLE</p>
+              <h3 class="mt-4 font-serif text-2xl">Ready to review</h3>
+              <p class="mt-3 text-sm leading-6 text-claude-muted">Search, audit, and export organized records when they are needed for personal review or an authorized inspection.</p>
+            </article>
+          </div>
+        </div>
+        <div class="mt-10 border-l-2 border-claude-accent-hover pl-5">
+          <p class="font-semibold">Important compliance notice</p>
+          <p class="mt-2 max-w-4xl text-sm leading-6 text-claude-muted">JoeLog is informed by federal firearm recordkeeping requirements, but it is not currently an ATF-compliant electronic recordkeeping system and must not be used as one. Compliance claims require current legal review, independent assessment, validated procedures, and completion of JoeLog's documented compliance gates.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="border-b border-claude-border bg-claude-bg py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase text-claude-accent-hover">Annual plans</p>
+          <h2 class="mt-4 font-serif text-4xl font-medium leading-tight sm:text-5xl">A lasting record at every stage.</h2>
+          <p class="mt-5 text-base leading-7 text-claude-muted">Start free, then add the storage and shared access your collection needs. All plans are billed annually.</p>
+        </div>
+
+        <div class="mt-12 grid gap-5 lg:grid-cols-3">
+          <article class="flex min-h-[34rem] flex-col rounded border-2 border-claude-accent-hover bg-claude-sidebar p-7">
+            <div>
+              <div class="flex items-center justify-between gap-4">
+                <p class="text-xs font-semibold uppercase text-claude-accent-hover">Starter</p>
+                <p class="font-mono text-xs text-claude-accent-hover">Recommended</p>
+              </div>
+              <p class="mt-5 font-serif text-5xl">$0</p>
+              <p class="mt-2 text-sm text-claude-muted">Per year</p>
+              <p class="mt-6 border-t border-claude-border pt-6 text-sm leading-6 text-claude-muted">A private, structured inventory for a focused collection.</p>
+            </div>
+            <ul class="mt-7 space-y-4 text-sm" aria-label="Starter features">
+              <li class="border-l-2 border-claude-accent pl-3">Unlimited firearm records during beta</li>
+              <li class="border-l-2 border-claude-accent pl-3">Structured acquisition details, condition, and value</li>
+              <li class="border-l-2 border-claude-accent pl-3">Search and basic inventory</li>
+              <li class="border-l-2 border-claude-accent pl-3">CSV export</li>
+              <li class="border-l-2 border-claude-accent pl-3 text-claude-muted">No document or media storage</li>
+            </ul>
+            <a class="mt-auto block rounded border border-claude-accent bg-claude-accent px-5 py-3 text-center font-semibold text-claude-dark-bg hover:border-claude-accent-hover hover:bg-claude-accent-hover hover:text-white" href="/register">Start free</a>
+          </article>
+
+          <article class="flex min-h-[34rem] flex-col rounded border border-claude-border bg-claude-sidebar p-7 opacity-75">
+            <div>
+              <div class="flex items-center justify-between gap-4">
+                <p class="text-xs font-semibold uppercase text-claude-muted">Collector</p>
+                <p class="font-mono text-xs text-claude-muted">Coming soon</p>
+              </div>
+              <p class="mt-5 font-serif text-5xl">$24</p>
+              <p class="mt-2 text-sm text-claude-muted">Per year</p>
+              <p class="mt-6 border-t border-claude-border pt-6 text-sm leading-6 text-claude-muted">Complete inventory, supporting documents, and insurance reports for serious collectors.</p>
+            </div>
+            <ul class="mt-7 space-y-4 text-sm" aria-label="Collector features">
+              <li class="border-l-2 border-claude-border pl-3">Unlimited firearm records</li>
+              <li class="border-l-2 border-claude-border pl-3">250 MB document and media storage</li>
+              <li class="border-l-2 border-claude-border pl-3">Photographs and supporting evidence</li>
+              <li class="border-l-2 border-claude-border pl-3">Insurance and PDF reports with photographs</li>
+              <li class="border-l-2 border-claude-border pl-3">Everything in Starter</li>
+            </ul>
+            <p class="mt-auto block rounded border border-claude-border px-5 py-3 text-center font-semibold text-claude-muted" aria-disabled="true">Coming soon</p>
+          </article>
+
+          <article class="flex min-h-[34rem] flex-col rounded border border-claude-border bg-claude-sidebar p-7 opacity-75">
+            <div>
+              <div class="flex items-center justify-between gap-4">
+                <p class="text-xs font-semibold uppercase text-claude-muted">Collector+</p>
+                <p class="font-mono text-xs text-claude-muted">Coming soon</p>
+              </div>
+              <p class="mt-5 font-serif text-5xl">$108</p>
+              <p class="mt-2 text-sm text-claude-muted">Per year</p>
+              <p class="mt-6 border-t border-claude-border pt-6 text-sm leading-6 text-claude-muted">Richer records and trusted collaboration for collections managed across generations.</p>
+            </div>
+            <ul class="mt-7 space-y-4 text-sm" aria-label="Collector+ features">
+              <li class="border-l-2 border-claude-border pl-3">Unlimited firearm records</li>
+              <li class="border-l-2 border-claude-border pl-3">10 GB document and media storage</li>
+              <li class="border-l-2 border-claude-border pl-3">Family and advisor collaboration</li>
+              <li class="border-l-2 border-claude-border pl-3">Estate continuity and audit history</li>
+              <li class="border-l-2 border-claude-border pl-3">Everything in Collector</li>
+            </ul>
+            <p class="mt-auto block rounded border border-claude-border px-5 py-3 text-center font-semibold text-claude-muted" aria-disabled="true">Coming soon</p>
+          </article>
+        </div>
+
+        <p class="mt-7 text-sm text-claude-muted">Starter is free during beta with no firearm record limit. Collector and Collector+ are coming soon. Regulated FFL recordkeeping will be priced separately after compliance validation.</p>
+      </div>
+    </section>
+
+    <section id="source-code" class="scroll-mt-8 border-b border-claude-border bg-claude-sidebar py-20 sm:py-24" aria-labelledby="source-code-heading">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+          <div>
+            <p class="text-xs font-semibold uppercase text-claude-accent-hover">O'Saasy License</p>
+            <h2 id="source-code-heading" class="mt-4 max-w-lg font-serif text-4xl font-medium leading-tight sm:text-5xl">Source Code</h2>
+            <p class="mt-5 max-w-xl text-base leading-7 text-claude-muted">JoeLog's source code is published so you can see exactly how your records are stored, protected, and exported. Read it, run it yourself, and hold us to what it does.</p>
+            <a class="mt-8 inline-block rounded border border-claude-accent bg-claude-accent px-5 py-3 font-semibold text-claude-dark-bg hover:border-claude-accent-hover hover:bg-claude-accent-hover hover:text-white" href="https://github.com/joewils/joeffl/">View the source on GitHub</a>
+          </div>
+          <div class="grid gap-px border-y border-claude-border bg-claude-border sm:grid-cols-2">
+            <article class="bg-claude-sidebar py-7 sm:pr-7">
+              <p class="font-mono text-xs text-claude-accent-hover">01 / FREEDOM</p>
+              <h3 class="mt-4 font-serif text-2xl">MIT-style permissions</h3>
+              <p class="mt-3 text-sm leading-6 text-claude-muted">You may use, copy, modify, merge, publish, distribute, sublicense, and sell copies of the software, free of charge.</p>
+            </article>
+            <article class="bg-claude-sidebar py-7 sm:pl-7">
+              <p class="font-mono text-xs text-claude-accent-hover">02 / SELF-HOSTING</p>
+              <h3 class="mt-4 font-serif text-2xl">Run your own copy</h3>
+              <p class="mt-3 text-sm leading-6 text-claude-muted">Individuals, families, clubs, and businesses can host JoeLog for their own records, and adapt it to fit how they work.</p>
+            </article>
+            <article class="bg-claude-sidebar py-7 sm:pr-7">
+              <p class="font-mono text-xs text-claude-accent-hover">03 / ONE LIMIT</p>
+              <h3 class="mt-4 font-serif text-2xl">No competing SaaS</h3>
+              <p class="mt-3 text-sm leading-6 text-claude-muted">You may not offer JoeLog, or a modified version, to others as a hosted or managed service whose primary value is JoeLog itself.</p>
+            </article>
+            <article class="bg-claude-sidebar py-7 sm:pl-7">
+              <p class="font-mono text-xs text-claude-accent-hover">04 / ATTRIBUTION</p>
+              <h3 class="mt-4 font-serif text-2xl">Keep the notice</h3>
+              <p class="mt-3 text-sm leading-6 text-claude-muted">Include the copyright and license notice in every copy or substantial portion. The software is provided as is, without warranty.</p>
+            </article>
+          </div>
+        </div>
+        <p class="mt-10 max-w-4xl text-sm leading-6 text-claude-muted">O'Saasy is a source-available license, not an OSI-approved open-source license. Third-party components and data, including MaxMind GeoLite Data, keep their own licenses. Read the full <a class="font-semibold text-claude-text underline" href="https://github.com/joewils/joeffl/blob/main/LICENSE.md">license text</a> or learn more at <a class="font-semibold text-claude-text underline" href="https://osaasy.dev">osaasy.dev</a>.</p>
+      </div>
+    </section>
+
+    <section class="border-y border-claude-border bg-claude-user-bubble py-16">
+      <div class="mx-auto flex max-w-7xl flex-col gap-7 px-5 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
+        <div><p class="font-serif text-3xl sm:text-4xl">Give your firearm collection a lasting record.</p><p class="mt-2 text-claude-muted">Private by default. Shared on your terms.</p></div>
+        <a class="w-fit rounded border border-claude-accent bg-claude-accent px-5 py-3 font-semibold text-claude-dark-bg hover:border-claude-accent-hover hover:bg-claude-accent-hover hover:text-white" href="/register">Create a JoeLog account</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-claude-bg py-8">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 text-sm text-claude-muted sm:px-8">
+      <p><span class="font-serif text-lg text-claude-text">JoeLog</span> &middot; Document responsibly.</p>
+      {{template "legal-links" .}}
+      <a class="font-semibold hover:text-claude-text" href="/login">Open your collection</a>
+    </div>
+  </footer>
+  <script data-goatcounter="https://joelog.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
+{{end}}

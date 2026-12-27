@@ -1,0 +1,11 @@
+.DS_Store
+.env
+*.env
+bin/
+coverage.out
+node_modules/
+tmp/
+var/
+dist/
+internal/platform/geoip/data/*.mmdb
+MIGRATION.md
